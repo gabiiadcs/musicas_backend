@@ -147,7 +147,7 @@ app.put("/editar/:id", (request, response) => {
             return
         }
 
-        response.json({ mensagem: "Música alterada com sucesso!" })
+        response.json({ mensagem: "Música alterada com sucesso! " })
     })
 })
 
