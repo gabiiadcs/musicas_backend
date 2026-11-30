@@ -88,3 +88,66 @@ app.listen(3000, () => {
 });
 
 export default app;
+
+app.delete("/apagar/:id", (request, response) => {
+    const { id } = request.params
+
+    const comandoDelete = "DELETE FROM musicas_gabriela2bti WHERE id = ?"
+
+    app.delete("/apagar/:id", (request, response) => {
+        const { id } = request.params
+    
+        console.log("ID recebido para apagar:", id)
+    
+        const comandoDelete =
+            "DELETE FROM musicas_gabriela2bti WHERE id = ?"
+    
+        sql.query(comandoDelete, [id], (error, resultado) => {
+            if (error) {
+                console.log("Erro ao apagar:", error)
+    
+                return response.status(500).json({
+                    mensagem: "Erro ao apagar música!"
+                })
+            }
+    
+            console.log("Linhas apagadas:", resultado.affectedRows)
+    
+            response.json({
+                mensagem: "Música apagada com sucesso!"
+            })
+        })
+    })
+})
+
+app.get("/musica/:id", (request, response) => {
+    const { id } = request.params
+
+    const comandoSelect = "SELECT * FROM musicas_gabriela2bti WHERE id = ?"
+
+    sql.query(comandoSelect, [id], (error, data) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json(data[0])
+    })
+})
+
+app.put("/editar/:id", (request, response) => {
+    const { id } = request.params
+    const { titulo, artista, genero, ano, duracao } = request.body
+
+    const comandoUpdate = "UPDATE musicas_gabriela2bti SET titulo = ?, artista = ?, genero = ?, ano = ?, duracao = ? WHERE id = ?"
+
+    sql.query(comandoUpdate, [titulo, artista, genero, ano, duracao, id], (error) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json({ mensagem: "Música alterada com sucesso!" })
+    })
+})
+
